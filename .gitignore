@@ -1,0 +1,45 @@
+# --- Never publish these ---------------------------------------------
+# Platform VPN configs contain private keys (HTB, THM, OffSec)
+*.ovpn
+*.conf.ovpn
+# Raw loot and unredacted evidence: keep it local, publish only redacted copies under evidence/
+loot/
+raw/
+**/evidence-raw/
+*.kdbx
+.env
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+creds*.txt
+hashes*.txt
+
+# Tool project and scan files (they hold full requests, cookies and credentials)
+*.burp
+*.nessus
+*.pcap
+*.pcapng
+*.cap
+nmap/*.xml
+*.gnmap
+
+# VM images and ISOs
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.qcow2
+*.iso
+
+# --- Editor and OS clutter ------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+~$*

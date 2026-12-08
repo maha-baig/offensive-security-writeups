@@ -1,0 +1,23 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Unit tests for the checkers
+        run: python3 -m unittest discover -s tests -v
+
+      - name: No flags, passwords, keys or image metadata
+        run: python3 scripts/check_secrets.py
+
+      - name: No broken links between files
+        run: python3 scripts/check_links.py

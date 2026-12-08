@@ -1,0 +1,24 @@
+#!/bin/sh
+# Block a commit if a staged file contains a flag, password, key, token or image metadata.
+# Enable once per clone:  git config core.hooksPath .githooks
+# (Scans the working-tree copy of each staged file.)
+
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$files" ] && exit 0
+
+for candidate in python3 python; do
+    if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c "import sys" >/dev/null 2>&1; then
+        PY=$candidate
+        break
+    fi
+done
+if [ -z "$PY" ]; then
+    echo "pre-commit: Python not found, so the secret scan could not run. Commit blocked." >&2
+    exit 1
+fi
+
+# Newline-separated names -> NUL-separated, so paths with spaces survive.
+printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 "$PY" scripts/check_secrets.py || {
+    echo "pre-commit: commit blocked by the secret scan (see above)." >&2
+    exit 1
+}
